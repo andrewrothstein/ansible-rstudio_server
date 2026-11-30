@@ -1,5 +1,7 @@
 ---
-rstudio_server_os: centos6
+# upstream publishes rpms built on rhel8 and rhel9; newer releases use the rhel9 build
+rstudio_server_os: rhel{{ (ansible_facts["distribution_major_version"] | int >= 9) | ternary("9", "8") }}
+rstudio_server_arch: '{{ ansible_facts["architecture"] }}'
 rstudio_server_pkg_prefix: rstudio-server-rhel
-rstudio_server_arch: x86_64
 rstudio_server_pkg_type: rpm
+rstudio_server_installer: rpm

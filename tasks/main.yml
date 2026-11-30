@@ -1,33 +1,45 @@
 ---
-# tasks file for rstudio
-- name: resolve platform specific vars
-  include_vars: '{{ item }}'
+- name: Resolve platform specific vars
+  ansible.builtin.include_vars: '{{ item }}'
   with_first_found:
     - files:
-        - '{{ ansible_distribution }}-{{ ansible_distribution_release }}.yml'
-        - '{{ ansible_distribution }}.yml'
-        - '{{ ansible_os_family }}.yml'
+        - '{{ ansible_facts["distribution"] }}-{{ ansible_facts["distribution_release"] }}.yml'
+        - '{{ ansible_facts["distribution"] }}.yml'
+        - '{{ ansible_facts["os_family"] }}.yml'
       skip: true
       paths:
         - '{{ role_path }}/vars'
-
-- name: install dep pkgs
-  become: yes
-  become_user: root
-  with_items: '{{ rstudio_server_deps | default([]) }}'
-  package:
-    name: '{{ item }}'
-    state: present
-
-- name: download pkg...
-  become: yes
-  become_user: root
-  get_url:
-    url: '{{ rstudio_server_pkg_url }}'
-    dest: /tmp/{{ rstudio_server_pkg }}
-    mode: 0644
-    checksum: '{{ rstudio_server_checksum }}'
-    timeout: '{{ rstudio_server_timeout }}'
-
-- include_tasks:
-    file: '{{ rstudio_server_installer|default("package") }}.yml'
+- name: Check that upstream publishes a package for this platform
+  ansible.builtin.assert:
+    that:
+      - rstudio_server_os is defined
+      - rstudio_server_platform in rstudio_server_checksums[rstudio_server_ver]
+    fail_msg: >-
+      no RStudio Server {{ rstudio_server_ver }} package for
+      {{ ansible_facts["distribution"] }} {{ ansible_facts["distribution_version"] }}
+      on {{ ansible_facts["architecture"] }}
+- name: Gather package facts
+  ansible.builtin.package_facts:
+- name: Download and install RStudio Server
+  when: >-
+    'rstudio-server' not in ansible_facts.packages
+    or (ansible_facts.packages['rstudio-server'][0].version | replace('+', '-')) is not search(rstudio_server_ver | regex_escape)
+  block:
+    - name: Download {{ rstudio_server_pkg_url }}
+      become: true
+      become_user: root
+      ansible.builtin.get_url:
+        url: '{{ rstudio_server_pkg_url }}'
+        dest: '{{ rstudio_server_tmp_pkg }}'
+        mode: '644'
+        checksum: '{{ rstudio_server_checksum }}'
+        timeout: '{{ rstudio_server_timeout }}'
+    - name: Install {{ rstudio_server_tmp_pkg }}
+      ansible.builtin.include_tasks: '{{ rstudio_server_installer }}.yml'
+  always:
+    - name: Cleanup {{ rstudio_server_tmp_pkg }}
+      become: true
+      become_user: root
+      ansible.builtin.file:
+        path: '{{ rstudio_server_tmp_pkg }}'
+        state: absent

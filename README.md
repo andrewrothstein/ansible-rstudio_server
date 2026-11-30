@@ -1,13 +1,18 @@
-andrewrothstein.rstudio-server
+andrewrothstein.rstudio_server
 =========
-[![Build Status](https://travis-ci.org/andrewrothstein/ansible-rstudio-server.svg?branch=master)](https://travis-ci.org/andrewrothstein/ansible-rstudio-server)
+![Build Status](https://github.com/andrewrothstein/ansible-rstudio_server/actions/workflows/build.yml/badge.svg)
 
-Installs [RStudio Server](https://www.rstudio.com/)
+Installs [RStudio Server](https://posit.co/products/open-source/rstudio-server/) from the packages Posit publishes.
+
+Upstream publishes `x86_64` packages only: one deb for Debian and Ubuntu, and rpms for the RHEL family.
 
 Requirements
 ------------
 
 See [meta/main.yml](meta/main.yml)
+
+This role installs RStudio Server only. R itself is not installed; provide it separately
+(a distribution package or another role) before starting the service.
 
 Role Variables
 --------------
@@ -23,9 +28,9 @@ Example Playbook
 ----------------
 
 ```yml
-- hosts: rstudio-server
+- hosts: servers
   roles:
-    - role: andrewrothstein.rstudio-server
+    - andrewrothstein.rstudio_server
 ```
 
 License

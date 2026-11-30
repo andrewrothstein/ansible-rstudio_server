@@ -1,0 +1,9 @@
+---
+# the rpm is not installed from a repo; its integrity is established by the sha256 checksum on download
+- name: Install RStudio Server rpm
+  become: true
+  become_user: root
+  ansible.builtin.dnf:
+    name: '{{ rstudio_server_tmp_pkg }}'
+    state: present
+    disable_gpg_check: true

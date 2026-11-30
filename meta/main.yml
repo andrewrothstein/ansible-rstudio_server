@@ -1,45 +1,35 @@
-dependencies:
-- role: andrewrothstein.epel
-  version: v1.1.0
-- role: andrewrothstein.git
-  version: v3.0.5
-- role: andrewrothstein.gcc-toolbox
-  version: v1.1.0
-- openjdk_app: jdk
-  role: andrewrothstein.openjdk
-  version: v2.0.4
-- role: andrewrothstein.r
-  version: v1.1.2
+---
+dependencies: []
 galaxy_info:
   author: Andrew Rothstein
   company: BlackRock
-  description: RStudio server role
+  description: installs RStudio Server
   galaxy_tags:
-  - rlang
-  - rstudio
-  - statistics
-  - datascience
-  license:
-  - MIT
-  min_ansible_version: 2.0
+    - rlang
+    - rstudio
+    - statistics
+    - datascience
+  license: MIT
+  min_ansible_version: '2.0'
+  namespace: andrewrothstein
   platforms:
-  - name: Debian
-    versions:
-    - stretch
-  - name: EL
-    versions:
-    - 7
-  - name: Fedora
-    versions:
-    - 23
-    - 24
-    - 25
-    - 26
-    - 27
-    - 28
-    - 29
-    - 30
-  - name: Ubuntu
-    versions:
-    - trusty
-    - bionic
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+    - name: EL
+      versions:
+        - '10'
+        - '9'
+    - name: Fedora
+      versions:
+        - all
+    - name: Kali
+      versions:
+        - all
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+        - resolute
+  role_name: rstudio_server
