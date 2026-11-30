@@ -1,36 +1,15 @@
 ---
-# defaults file for rstudio
-rstudio_server_ver: '1.2.5042'
-rstudio_server_mirror: http://download2.rstudio.org
+# defaults file for rstudio_server
+rstudio_server_ver: '2026.11.1-204'
+rstudio_server_mirror: https://download2.rstudio.org/server
 rstudio_server_timeout: 3600
 
-# https://www.rstudio.com/products/rstudio/download-server/
+# https://posit.co/download/rstudio-server/
 rstudio_server_checksums:
-  '1.2.1335':
-    amd64:
-      deb:
-        # https://download2.rstudio.org/server/trusty/amd64/rstudio-server-1.2.1335-amd64.deb
-        trusty: md5:4e9ee8bad6b8a88ea57caa80106cd388
-        # https://download2.rstudio.org/server/bionic/amd64/rstudio-server-1.2.1335-amd64.deb
-        bionic: md5:7e84f384a87e219d20c00d8a6bccf532
-        # https://download2.rstudio.org/server/debian9/x86_64/rstudio-server-1.2.1335-amd64.deb
-        debian9: md5:33f56cb20079a3e1d64e10a215a6c326
-    x86_64:
-      rpm:
-        # https://download2.rstudio.org/server/centos6/x86_64/rstudio-server-rhel-1.2.1335-x86_64.rpm
-        centos6: md5:da696c9823eb1c044f04adf75f722b64
-  '1.2.5042':
-    amd64:
-      deb:
-        # https://download2.rstudio.org/server/trusty/amd64/rstudio-server-1.2.5042-amd64.deb
-        trusty: md5:6c368e281fb38405ed96b042ec0d9815
-        # https://download2.rstudio.org/server/bionic/amd64/rstudio-server-1.2.5042-amd64.deb
-        bionic: md5:cfe7a2186970a122a724898d247ea2ac
-        # https://download2.rstudio.org/server/debian9/x86_64/rstudio-server-1.2.5042-amd64.deb
-        debian9: md5:b718c8efb2fee2da251ae2f4dd6efb27
-    x86_64:
-      rpm:
-        # https://download2.rstudio.org/server/centos6/x86_64/rstudio-server-rhel-1.2.5042-x86_64.rpm
-        centos6: md5:869c532868b4d6337a9670e1fa4e9e70
-        # https://download2.rstudio.org/server/fedora28/x86_64/rstudio-server-rhel-1.2.5042-x86_64.rpm
-        fedora28: md5:8345ac56a27c41104f967318ba088f45
+  '2026.11.1-204':
+    # https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2026.11.1-204-amd64.deb
+    jammy-amd64: sha256:9119d8a833dc3ffb12c27f66d9f42e35159fdf57da18c640608c82dfa3e8c1d2
+    # https://download2.rstudio.org/server/rhel8/x86_64/rstudio-server-rhel-2026.11.1-204-x86_64.rpm
+    rhel8-x86_64: sha256:4959138da5fbc6b2bc04f81da527e6e39cb4b5135fc7719d08c7ab6c1f751e98
+    # https://download2.rstudio.org/server/rhel9/x86_64/rstudio-server-rhel-2026.11.1-204-x86_64.rpm
+    rhel9-x86_64: sha256:fcaca650f9f1e7800da152ef146798fd7f5b35a0f55109b5a1f5dd2028f6227e

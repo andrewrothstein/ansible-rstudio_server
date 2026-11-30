@@ -1,6 +1,7 @@
 ---
-- name: install R Studio deb
-  become: yes
+- name: Install RStudio Server deb
+  become: true
   become_user: root
-  apt:
-    deb: /tmp/{{ rstudio_server_pkg }}
+  ansible.builtin.apt:
+    deb: '{{ rstudio_server_tmp_pkg }}'
+    update_cache: true

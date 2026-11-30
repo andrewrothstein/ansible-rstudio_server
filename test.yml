@@ -1,4 +1,14 @@
 ---
-- hosts: all
-  roles:
-    - role: '{{playbook_dir}}'
+- name: Testing andrewrothstein.rstudio_server
+  hosts: all
+  tasks:
+    - name: Installing andrewrothstein.rstudio_server
+      ansible.builtin.include_role:
+        name: '{{ playbook_dir }}'
+    - name: Executing 'rstudio-server version'
+      ansible.builtin.command: rstudio-server version
+      changed_when: false
+      register: rstudio_server_test_output
+    - name: Output of 'rstudio-server version'
+      ansible.builtin.debug:
+        msg: '{{ rstudio_server_test_output.stdout }}'
