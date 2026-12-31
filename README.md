@@ -6,6 +6,26 @@ Installs [RStudio Server](https://posit.co/products/open-source/rstudio-server/)
 
 Upstream publishes `x86_64` packages only: one deb for Debian and Ubuntu, and rpms for the RHEL family.
 
+Installation
+------------
+
+From git, without contacting Ansible Galaxy. Add this to your `requirements.yml` and run `ansible-galaxy role install -r requirements.yml`:
+
+```yml
+- name: andrewrothstein.rstudio_server
+  src: https://github.com/andrewrothstein/ansible-rstudio_server.git
+  scm: git
+  version: <commit sha>
+```
+
+Use the commit of the [release](https://github.com/andrewrothstein/ansible-rstudio_server/tags) you want. A tag name also works, but a tag can be moved and a commit cannot.
+
+From Ansible Galaxy:
+
+```sh
+ansible-galaxy role install andrewrothstein.rstudio_server
+```
+
 Requirements
 ------------
 
